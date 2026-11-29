@@ -1,0 +1,16 @@
+Source ONNX: ../sensevoice/analysis/model.int8.optimized.cpu.onnx
+Node: /encoder/encoders0.0/self_attn/linear_q_k_v/MatMul_quant
+Weight initializer: onnx::MatMul_11852_quantized
+Original weight: uint8 [560,1536], in,out
+weight.bin: uint8 [1536,560], out,in; row-major; 860160 bytes; no header
+Mapping: exported[out,in] = ONNX[in,out]
+bias.bin: little-endian float32 [1536]; 6144 bytes; no header
+Bias initializer: encoder.encoders0.0.self_attn.linear_q_k_v.bias
+Weight scale initializer: onnx::MatMul_11852_scale
+sw (float32 scalar) = 0.03084169328212738
+sw IEEE754 bits = 0x3cfca7b8
+Weight zero_point initializer: onnx::MatMul_11852_zero_point
+zw (uint8 scalar) = 121
+Dequantization: W_float[out,in] = (int(weight[out,in]) - zw) * sw
+Q columns: 0..511; K columns: 512..1023; V columns: 1024..1535
+sa and za are activation parameters, computed dynamically from each input.

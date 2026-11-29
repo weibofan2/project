@@ -1,0 +1,75 @@
+{
+  "source_model": "../sensevoice/analysis/model.int8.optimized.cpu.onnx",
+  "source_model_sha256": "c60be14991c94157dcd49ec91e2d5b2ad5d0774aef74c66a2b86fe54cc64a411",
+  "format": "raw binary, no header, row-major, little-endian float32",
+  "linear_weights": "original uint8, transposed from [in,out] to [out,in]; no requantization",
+  "fsmn_weights": "float32 [out_channel,tap]=[512,11]; original [512,1,11], no tap reversal",
+  "norm_parameters": "float32 gamma/beta [512], epsilon scalar is configuration",
+  "source_nodes_exported": 486,
+  "bin_file_count": 4,
+  "total_bin_bytes": 12928385,
+  "bin_files_by_stage": {
+    "L03_SANM49": 1127,
+    "L04_norm": 3,
+    "L05_SANM20": 460,
+    "L06_norm": 3,
+    "L07_CTCLinear": 4
+  },
+  "files": [
+    {
+      "path": "L07_CTCLinear/weight.bin",
+      "node": "/ctc_lo/MatMul_quant",
+      "initializer": "onnx::MatMul_13464_quantized",
+      "source_shape": [
+        512,
+        25055
+      ],
+      "shape": [
+        25055,
+        512
+      ],
+      "dtype": "uint8",
+      "transform": "transpose",
+      "bytes": 12828160,
+      "sha256": "dd82a24faea0030cc99c53a55504134d0c397203258d84f70069f200e7da6d5d"
+    },
+    {
+      "path": "L07_CTCLinear/weight_scale.bin",
+      "node": "/ctc_lo/MatMul_quant",
+      "initializer": "onnx::MatMul_13464_scale",
+      "source_shape": [],
+      "shape": [],
+      "dtype": "float32",
+      "transform": "identity",
+      "bytes": 4,
+      "sha256": "421b08d8d603a426ccb1238f31ef4f1ac0c5a460ec3434aaf015bbd206220853"
+    },
+    {
+      "path": "L07_CTCLinear/weight_zero_point.bin",
+      "node": "/ctc_lo/MatMul_quant",
+      "initializer": "onnx::MatMul_13464_zero_point",
+      "source_shape": [],
+      "shape": [],
+      "dtype": "uint8",
+      "transform": "identity",
+      "bytes": 1,
+      "sha256": "4f362f9093bb8e7012f466224ff1237c0746d8c8f660b16699f5036ccba9c64a"
+    },
+    {
+      "path": "L07_CTCLinear/bias.bin",
+      "node": "/ctc_lo/MatMul_quant",
+      "initializer": "ctc.ctc_lo.bias",
+      "source_shape": [
+        25055
+      ],
+      "shape": [
+        25055
+      ],
+      "dtype": "float32",
+      "transform": "identity",
+      "bytes": 100220,
+      "sha256": "9a728feeb3fa7b26853aa6bc235e329534dedfe26b00ea83af0e6929ce1c8d37"
+    }
+  ],
+  "layer_mapping": []
+}

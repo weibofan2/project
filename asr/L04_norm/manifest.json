@@ -1,0 +1,63 @@
+{
+  "source_model": "../sensevoice/analysis/model.int8.optimized.cpu.onnx",
+  "source_model_sha256": "c60be14991c94157dcd49ec91e2d5b2ad5d0774aef74c66a2b86fe54cc64a411",
+  "format": "raw binary, no header, row-major, little-endian float32",
+  "linear_weights": "original uint8, transposed from [in,out] to [out,in]; no requantization",
+  "fsmn_weights": "float32 [out_channel,tap]=[512,11]; original [512,1,11], no tap reversal",
+  "norm_parameters": "float32 gamma/beta [512], epsilon scalar is configuration",
+  "source_nodes_exported": 486,
+  "bin_file_count": 3,
+  "total_bin_bytes": 4100,
+  "bin_files_by_stage": {
+    "L03_SANM49": 1127,
+    "L04_norm": 3,
+    "L05_SANM20": 460,
+    "L06_norm": 3,
+    "L07_CTCLinear": 4
+  },
+  "files": [
+    {
+      "path": "L04_norm/gamma.bin",
+      "node": "/encoder/after_norm/Mul/LayerNormFusion/",
+      "initializer": "onnx::Mul_13000",
+      "source_shape": [
+        512
+      ],
+      "shape": [
+        512
+      ],
+      "dtype": "float32",
+      "transform": "identity",
+      "bytes": 2048,
+      "sha256": "52c10b57a11089bd37221d33e517bc69ca20be7098e08901dedf7859cc6b3f2a"
+    },
+    {
+      "path": "L04_norm/beta.bin",
+      "node": "/encoder/after_norm/Mul/LayerNormFusion/",
+      "initializer": "onnx::Add_13001",
+      "source_shape": [
+        512
+      ],
+      "shape": [
+        512
+      ],
+      "dtype": "float32",
+      "transform": "identity",
+      "bytes": 2048,
+      "sha256": "89704210f2e103bca6a9fb3b597004d7d2f9749633e0a417521b68e4547cf690"
+    },
+    {
+      "path": "L04_norm/epsilon.bin",
+      "node": "/encoder/after_norm/Mul/LayerNormFusion/",
+      "source_attribute": "epsilon",
+      "value": 9.999999747378752e-06,
+      "shape": [],
+      "dtype": "float32",
+      "transform": "attribute",
+      "note": "configuration scalar, not a learned weight",
+      "bytes": 4,
+      "sha256": "e6540c5b3269d9a6e3646dd482c2a7fe6b58e101e80007556892bb770099a68c"
+    }
+  ],
+  "layer_mapping": []
+}

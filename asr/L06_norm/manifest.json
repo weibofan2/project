@@ -1,0 +1,63 @@
+{
+  "source_model": "../sensevoice/analysis/model.int8.optimized.cpu.onnx",
+  "source_model_sha256": "c60be14991c94157dcd49ec91e2d5b2ad5d0774aef74c66a2b86fe54cc64a411",
+  "format": "raw binary, no header, row-major, little-endian float32",
+  "linear_weights": "original uint8, transposed from [in,out] to [out,in]; no requantization",
+  "fsmn_weights": "float32 [out_channel,tap]=[512,11]; original [512,1,11], no tap reversal",
+  "norm_parameters": "float32 gamma/beta [512], epsilon scalar is configuration",
+  "source_nodes_exported": 486,
+  "bin_file_count": 3,
+  "total_bin_bytes": 4100,
+  "bin_files_by_stage": {
+    "L03_SANM49": 1127,
+    "L04_norm": 3,
+    "L05_SANM20": 460,
+    "L06_norm": 3,
+    "L07_CTCLinear": 4
+  },
+  "files": [
+    {
+      "path": "L06_norm/gamma.bin",
+      "node": "/encoder/tp_norm/Mul/LayerNormFusion/",
+      "initializer": "onnx::Mul_13462",
+      "source_shape": [
+        512
+      ],
+      "shape": [
+        512
+      ],
+      "dtype": "float32",
+      "transform": "identity",
+      "bytes": 2048,
+      "sha256": "8e8a991e3ad2abbe33fe7bb924d2b042c81dbf10992e861507a43ac1d041ea4b"
+    },
+    {
+      "path": "L06_norm/beta.bin",
+      "node": "/encoder/tp_norm/Mul/LayerNormFusion/",
+      "initializer": "onnx::Add_13463",
+      "source_shape": [
+        512
+      ],
+      "shape": [
+        512
+      ],
+      "dtype": "float32",
+      "transform": "identity",
+      "bytes": 2048,
+      "sha256": "3bf2295dbbc6521e88a5a17a5c8b9079434340eee2406092fce4d715a248c492"
+    },
+    {
+      "path": "L06_norm/epsilon.bin",
+      "node": "/encoder/tp_norm/Mul/LayerNormFusion/",
+      "source_attribute": "epsilon",
+      "value": 9.999999747378752e-06,
+      "shape": [],
+      "dtype": "float32",
+      "transform": "attribute",
+      "note": "configuration scalar, not a learned weight",
+      "bytes": 4,
+      "sha256": "e6540c5b3269d9a6e3646dd482c2a7fe6b58e101e80007556892bb770099a68c"
+    }
+  ],
+  "layer_mapping": []
+}

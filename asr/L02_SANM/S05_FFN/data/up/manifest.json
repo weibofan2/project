@@ -1,0 +1,14 @@
+{
+  "source": "../sensevoice/analysis/model.int8.optimized.cpu.onnx",
+  "node": "/encoder/encoders0.0/feed_forward/w_1/MatMul_quant",
+  "weight_layout": "out,in",
+  "weight_shape": [
+    2048,
+    512
+  ],
+  "weight_dtype": "uint8",
+  "weight_scale": 0.06765764951705933,
+  "weight_zero_point": 124,
+  "bias_dtype": "float32",
+  "format": "raw binary, little-endian, no header"
+}
