@@ -1,0 +1,13 @@
+# 不上传机器路径、权重、运行环境和构建产物。
+config.local.json
+models/
+build/
+__pycache__/
+*.pyc
+.venv/
+.runtime/
+*.o
+*.obj
+*.dll
+*.so
+*.pdb

@@ -1,0 +1,3 @@
+# 模型参数与音频是原始二进制，禁止Git换行转换。
+*.bin binary
+*.wav binary

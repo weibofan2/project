@@ -1,4 +1,9 @@
 /main
+/main.exe
+/tests/llm_bridge_test
+/tests/llm_bridge_test.exe
+__pycache__/
+*.pyc
 /.agents/
 /.aws/
 /.codex/
