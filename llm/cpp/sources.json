@@ -1,0 +1,26 @@
+{
+  "abi": 5,
+  "native_dtype": "float32 except shared norm float16 activations / float32 affine",
+  "sources": [
+    "cpp/bindings/c_api.cpp",
+    "cpp/operators/norm.cpp",
+    "cpp/operators/conv_linear.cpp",
+    "cpp/operators/conv1d.cpp",
+    "cpp/operators/qk_matmul.cpp",
+    "cpp/operators/attention_v.cpp",
+    "cpp/operators/scale_mask.cpp",
+    "cpp/operators/softmax.cpp",
+    "cpp/operators/rope.cpp",
+    "cpp/operators/embedding.cpp",
+    "cpp/operators/kv_cache.cpp",
+    "cpp/operators/split_heads.cpp",
+    "cpp/operators/merge_heads.cpp",
+    "cpp/operators/silu.cpp",
+    "cpp/operators/gelu.cpp",
+    "cpp/operators/relu.cpp",
+    "cpp/operators/add.cpp",
+    "cpp/operators/multiply.cpp",
+    "cpp/reference/linear_naive.cpp",
+    "cpp/operators/l2norm.cpp"
+  ]
+}

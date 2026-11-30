@@ -1,0 +1,8 @@
+{
+  "model_dir": "models/qwen3_fp16",
+  "tokenizer_dir": "models/qwen3_tokenizer",
+  "max_new_tokens": 64,
+  "max_context": 512,
+  "threads": 4,
+  "system_prompt": "你是一个本地语音助手，请用简短、自然的中文回答用户。"
+}

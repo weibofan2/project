@@ -1,0 +1,20 @@
+{
+  "source_files": [
+    {
+      "project": "cpp/operators/norm.cpp",
+      "sha256": "7c3a40e8ccfc55e9e9732ad18d47f140ac25768ade265f359c55b94c8f473dbe"
+    },
+    {
+      "project": "cpp/operators/norm.h",
+      "sha256": "5121a68aeb2b85555f2030c95fb7691eed5bfff0ef1f6f05c2cce90992a70388"
+    }
+  ],
+  "math_implementation": "original supplied source unchanged",
+  "activation_dtype": "float16",
+  "affine_dtype": "float32",
+  "norm_modes": {
+    "0": "LayerNorm",
+    "1": "RMSNorm"
+  },
+  "fp32_work": true
+}
